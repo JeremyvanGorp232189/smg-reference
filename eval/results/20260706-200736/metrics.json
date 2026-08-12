@@ -1,0 +1,22 @@
+{
+  "vector_only": {
+    "recall@5": 0.9337,
+    "recall@10": 0.9471,
+    "mrr@10": 0.8176,
+    "ndcg@10": 0.8496,
+    "mean_latency_ms": 739.5,
+    "p95_latency_ms": 1167,
+    "mean_tokens_returned": 1208,
+    "n_queries": 200
+  },
+  "fused": {
+    "recall@5": 0.86,
+    "recall@10": 0.9492,
+    "mrr@10": 0.7142,
+    "ndcg@10": 0.7671,
+    "mean_latency_ms": 104.7,
+    "p95_latency_ms": 184,
+    "mean_tokens_returned": 1263,
+    "n_queries": 200
+  }
+}

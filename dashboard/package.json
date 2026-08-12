@@ -1,0 +1,20 @@
+{
+  "name": "smg-dashboard",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Astro 5 admin dashboard for the Stage Memory Graph reference service",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.13.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2"
+  }
+}

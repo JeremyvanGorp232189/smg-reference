@@ -1,0 +1,16 @@
+# keep the build context small: the corpus, git, eval artifacts and local
+# node/python caches are never needed to build the image
+data/
+.git/
+eval/results/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.venv/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.astro/
+*.tar.gz
+docs/
+tmp/

@@ -1,0 +1,20 @@
+{
+  "fused": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.8667,
+    "ndcg@10": 0.9,
+    "recall@10_ci95": [
+      1.0,
+      1.0
+    ],
+    "ndcg@10_ci95": [
+      0.7,
+      1.0
+    ],
+    "mean_latency_ms": 1905,
+    "p95_latency_ms": 2050,
+    "mean_tokens_returned": 1164,
+    "n_queries": 5
+  }
+}

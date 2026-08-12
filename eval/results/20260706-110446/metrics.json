@@ -1,0 +1,22 @@
+{
+  "fuzzy_only": {
+    "recall@5": 0.1325,
+    "recall@10": 0.2,
+    "mrr@10": 0.1108,
+    "ndcg@10": 0.13,
+    "mean_latency_ms": 79.7,
+    "p95_latency_ms": 178,
+    "mean_tokens_returned": 1581,
+    "n_queries": 200
+  },
+  "fused": {
+    "recall@5": 0.8225,
+    "recall@10": 0.9042,
+    "mrr@10": 0.6623,
+    "ndcg@10": 0.7152,
+    "mean_latency_ms": 944.8,
+    "p95_latency_ms": 1390,
+    "mean_tokens_returned": 1476,
+    "n_queries": 200
+  }
+}

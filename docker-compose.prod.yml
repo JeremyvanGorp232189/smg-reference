@@ -1,0 +1,39 @@
+# Production overlay: prebuilt GHCR images (no 10-minute AGE compile on the
+# VPS), no public Postgres port, Caddy terminates TLS.
+# Usage: docker login ghcr.io   (PAT with read:packages)
+#        docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+#        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  db:
+    image: ghcr.io/${GHCR_OWNER:-jeremy-data-ai}/smg-postgres-age:pg16
+    build: !reset null
+    ports: !reset []
+    restart: unless-stopped
+
+  memory-api:
+    image: ghcr.io/${GHCR_OWNER:-jeremy-data-ai}/smg-memory-api:latest
+    build: !reset null
+    ports: !reset []
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # wait for a ready API (memory-api has a healthcheck) so TLS traffic is not
+    # answered with 502s during a deploy or restart
+    depends_on:
+      memory-api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SMG_DOMAIN: ${SMG_DOMAIN:?set your domain in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

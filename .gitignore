@@ -1,0 +1,37 @@
+# secrets: ignore every .env variant (.env, .env.local, .env.production,
+# .env.vps, ...) but keep the committed template
+.env*
+!.env.example
+*.env.local
+
+# data (large, downloaded via scripts/download_dataset.py)
+data/
+!data/.gitkeep
+
+# eval outputs are committed selectively (baseline.json yes, scratch no)
+eval/results/scratch/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# vps backups
+backups/
+
+# astro dashboard build artifacts
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.astro/
+tmp/

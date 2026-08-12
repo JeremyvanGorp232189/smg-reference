@@ -1,0 +1,38 @@
+{
+  "xrerank_gate0": {
+    "recall@5": 0.9411,
+    "recall@10": 0.9783,
+    "mrr@10": 0.8789,
+    "ndcg@10": 0.9014,
+    "recall@10_ci95": [
+      0.9533,
+      0.9983
+    ],
+    "ndcg@10_ci95": [
+      0.8653,
+      0.9359
+    ],
+    "mean_latency_ms": 1140.8,
+    "p95_latency_ms": 1344,
+    "mean_tokens_returned": 1246,
+    "n_queries": 150
+  },
+  "xrerank_gate70": {
+    "recall@5": 0.9344,
+    "recall@10": 0.9783,
+    "mrr@10": 0.8615,
+    "ndcg@10": 0.8899,
+    "recall@10_ci95": [
+      0.9533,
+      0.9983
+    ],
+    "ndcg@10_ci95": [
+      0.8523,
+      0.9263
+    ],
+    "mean_latency_ms": 398.3,
+    "p95_latency_ms": 534,
+    "mean_tokens_returned": 1240,
+    "n_queries": 150
+  }
+}

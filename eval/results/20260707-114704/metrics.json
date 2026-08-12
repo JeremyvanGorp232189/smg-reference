@@ -1,0 +1,110 @@
+{
+  "vector_only": {
+    "recall@5": 0.9387,
+    "recall@10": 0.9571,
+    "mrr@10": 0.8256,
+    "ndcg@10": 0.8578,
+    "recall@10_ci95": [
+      0.9267,
+      0.9804
+    ],
+    "ndcg@10_ci95": [
+      0.8186,
+      0.8925
+    ],
+    "mean_latency_ms": 708.1,
+    "p95_latency_ms": 2167,
+    "mean_tokens_returned": 1210,
+    "n_queries": 200
+  },
+  "lexical_only": {
+    "recall@5": 0.4542,
+    "recall@10": 0.4692,
+    "mrr@10": 0.4155,
+    "ndcg@10": 0.4217,
+    "recall@10_ci95": [
+      0.3975,
+      0.5383
+    ],
+    "ndcg@10_ci95": [
+      0.3547,
+      0.4871
+    ],
+    "mean_latency_ms": 70.0,
+    "p95_latency_ms": 90,
+    "mean_tokens_returned": 236,
+    "n_queries": 200
+  },
+  "fuzzy_only": {
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0,
+    "recall@10_ci95": [
+      0.0,
+      0.0
+    ],
+    "ndcg@10_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_latency_ms": 62.6,
+    "p95_latency_ms": 72,
+    "mean_tokens_returned": 8,
+    "n_queries": 200
+  },
+  "literal_only": {
+    "recall@5": 0.11,
+    "recall@10": 0.19,
+    "mrr@10": 0.0924,
+    "ndcg@10": 0.1151,
+    "recall@10_ci95": [
+      0.14,
+      0.25
+    ],
+    "ndcg@10_ci95": [
+      0.0784,
+      0.1557
+    ],
+    "mean_latency_ms": 95.7,
+    "p95_latency_ms": 217,
+    "mean_tokens_returned": 1289,
+    "n_queries": 200
+  },
+  "graph_only": {
+    "recall@5": 0.5413,
+    "recall@10": 0.5904,
+    "mrr@10": 0.3393,
+    "ndcg@10": 0.4004,
+    "recall@10_ci95": [
+      0.5225,
+      0.6567
+    ],
+    "ndcg@10_ci95": [
+      0.3493,
+      0.4539
+    ],
+    "mean_latency_ms": 153.1,
+    "p95_latency_ms": 218,
+    "mean_tokens_returned": 834,
+    "n_queries": 200
+  },
+  "fused": {
+    "recall@5": 0.9604,
+    "recall@10": 0.9771,
+    "mrr@10": 0.8981,
+    "ndcg@10": 0.9157,
+    "recall@10_ci95": [
+      0.9563,
+      0.9938
+    ],
+    "ndcg@10_ci95": [
+      0.884,
+      0.9443
+    ],
+    "mean_latency_ms": 182.6,
+    "p95_latency_ms": 264,
+    "mean_tokens_returned": 1226,
+    "n_queries": 200
+  }
+}

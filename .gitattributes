@@ -1,0 +1,13 @@
+# Windows checkouts and git archive must never CRLF-convert files that run
+# on Linux: a CRLF .env exports POSTGRES_USER="smg\r" and every psql call
+# fails with 'role "smg\r" does not exist' (found during the VPS deploy).
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Makefile text eol=lf
+Caddyfile text eol=lf
+.env.example text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf

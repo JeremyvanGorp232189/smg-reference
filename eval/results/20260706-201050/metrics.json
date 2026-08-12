@@ -1,0 +1,82 @@
+{
+  "vector_only": {
+    "recall@5": 0.9337,
+    "recall@10": 0.9471,
+    "mrr@10": 0.8176,
+    "ndcg@10": 0.8496,
+    "mean_latency_ms": 64.7,
+    "p95_latency_ms": 82,
+    "mean_tokens_returned": 1208,
+    "n_queries": 200
+  },
+  "lexical_only": {
+    "recall@5": 0.4542,
+    "recall@10": 0.4692,
+    "mrr@10": 0.4155,
+    "ndcg@10": 0.4217,
+    "mean_latency_ms": 64,
+    "p95_latency_ms": 73,
+    "mean_tokens_returned": 236,
+    "n_queries": 200
+  },
+  "fuzzy_only": {
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0,
+    "mean_latency_ms": 56.5,
+    "p95_latency_ms": 70,
+    "mean_tokens_returned": 8,
+    "n_queries": 200
+  },
+  "literal_only": {
+    "recall@5": 0.12,
+    "recall@10": 0.195,
+    "mrr@10": 0.1016,
+    "ndcg@10": 0.1233,
+    "mean_latency_ms": 74.2,
+    "p95_latency_ms": 126,
+    "mean_tokens_returned": 1295,
+    "n_queries": 200
+  },
+  "graph_only": {
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0,
+    "mean_latency_ms": 50.5,
+    "p95_latency_ms": 56,
+    "mean_tokens_returned": 0,
+    "n_queries": 200
+  },
+  "fused": {
+    "recall@5": 0.86,
+    "recall@10": 0.9492,
+    "mrr@10": 0.7142,
+    "ndcg@10": 0.7671,
+    "mean_latency_ms": 76.1,
+    "p95_latency_ms": 142,
+    "mean_tokens_returned": 1263,
+    "n_queries": 200
+  },
+  "fused_no_mmr": {
+    "recall@5": 0.86,
+    "recall@10": 0.9492,
+    "mrr@10": 0.7142,
+    "ndcg@10": 0.7671,
+    "mean_latency_ms": 75.6,
+    "p95_latency_ms": 148,
+    "mean_tokens_returned": 1263,
+    "n_queries": 200
+  },
+  "fused_no_fuzzy": {
+    "recall@5": 0.86,
+    "recall@10": 0.9492,
+    "mrr@10": 0.7142,
+    "ndcg@10": 0.7671,
+    "mean_latency_ms": 74.6,
+    "p95_latency_ms": 148,
+    "mean_tokens_returned": 1263,
+    "n_queries": 200
+  }
+}

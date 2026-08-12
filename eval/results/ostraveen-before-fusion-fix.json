@@ -1,0 +1,772 @@
+{
+  "questions": 300,
+  "corpus": "data/ostraveen",
+  "recall@1": 0.19,
+  "recall@5": 0.30333333333333334,
+  "recall@10": 0.35,
+  "recall@10_ci95": [
+    0.29333333333333333,
+    0.4033333333333333
+  ],
+  "mrr": 0.24678174603174602,
+  "answer_coverage": 0.4666666666666667,
+  "answer_coverage_ci95": [
+    0.41,
+    0.5233333333333333
+  ],
+  "median_latency_ms": 525.5,
+  "by_kind": {
+    "customer": {
+      "n": 49,
+      "recall": 0.30612244897959184,
+      "coverage": 0.5510204081632653
+    },
+    "incident": {
+      "n": 133,
+      "recall": 0.3458646616541353,
+      "coverage": 0.3533834586466165
+    },
+    "detail": {
+      "n": 3,
+      "recall": 0.0,
+      "coverage": 0.0
+    },
+    "project": {
+      "n": 35,
+      "recall": 0.6571428571428571,
+      "coverage": 0.7428571428571429
+    },
+    "decision": {
+      "n": 44,
+      "recall": 0.20454545454545456,
+      "coverage": 0.3181818181818182
+    },
+    "policy": {
+      "n": 6,
+      "recall": 0.16666666666666666,
+      "coverage": 0.3333333333333333
+    },
+    "metric": {
+      "n": 8,
+      "recall": 0.5,
+      "coverage": 1.0
+    },
+    "system": {
+      "n": 15,
+      "recall": 0.2,
+      "coverage": 0.6666666666666666
+    },
+    "org": {
+      "n": 6,
+      "recall": 0.6666666666666666,
+      "coverage": 0.8333333333333334
+    },
+    "multihop": {
+      "n": 1,
+      "recall": 0.0,
+      "coverage": 1.0
+    }
+  },
+  "misses": [
+    {
+      "question": "Who was the incident commander for INC-2025-1092?",
+      "answer": "Wouter Bergsma",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3967
+    },
+    {
+      "question": "How long did it take to restore service in INC-2024-1081?",
+      "answer": "680 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What language is ASHDOWNE mainly written in?",
+      "answer": "Python",
+      "kind": "detail",
+      "rank": null,
+      "top_cosine": 0.3624
+    },
+    {
+      "question": "Which system does ADR-113 concern?",
+      "answer": "KESTRELMARK",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.2573
+    },
+    {
+      "question": "How many devices does Vlietlanden Sluisbeheer have deployed?",
+      "answer": "732",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4648
+    },
+    {
+      "question": "Which system was affected by INC-2025-1136?",
+      "answer": "CALDERWEIR",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3695
+    },
+    {
+      "question": "Which system does ADR-128 concern?",
+      "answer": "VESPERLINE",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.2901
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1088?",
+      "answer": "Arend Ubbink",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4357
+    },
+    {
+      "question": "What is the approved budget for project COLDFURROW?",
+      "answer": "EUR 734000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.5562
+    },
+    {
+      "question": "What was the root cause of INC-2025-1129?",
+      "answer": "a feature flag defaulted to on for a tenant it was never tested against",
+      "kind": "incident",
+      "rank": 8,
+      "top_cosine": null
+    },
+    {
+      "question": "How long did it take to restore service in INC-2025-1035?",
+      "answer": "314 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4816
+    },
+    {
+      "question": "What severity was INC-2026-1056?",
+      "answer": "severity 3",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3365
+    },
+    {
+      "question": "Who is the customer success manager for Fjordworks Bergen?",
+      "answer": "Marit Zandbergen",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5629
+    },
+    {
+      "question": "How many devices does Narva Baltic Logistics (Division 3) have deployed?",
+      "answer": "59",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5183
+    },
+    {
+      "question": "Who owns policy OP-101 at Ostraveen?",
+      "answer": "Sanne Ganzeveld",
+      "kind": "policy",
+      "rank": null,
+      "top_cosine": 0.2845
+    },
+    {
+      "question": "What is the approved budget for project IRONBOUND?",
+      "answer": "EUR 1632000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.4004
+    },
+    {
+      "question": "What was decided in ADR-178?",
+      "answer": "select the API version from a request header rather than the path",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.294
+    },
+    {
+      "question": "What tier is ASHDOWNE?",
+      "answer": "tier 3",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": 0.2621
+    },
+    {
+      "question": "Which system was affected by INC-2024-1003?",
+      "answer": "LIMEHOUSE",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4012
+    },
+    {
+      "question": "What was the root cause of INC-2026-1016?",
+      "answer": "an expired intermediate certificate in the device trust chain",
+      "kind": "incident",
+      "rank": 10,
+      "top_cosine": null
+    },
+    {
+      "question": "What was the root cause of INC-2025-1032?",
+      "answer": "a null reading from a miscalibrated sensor that no validator rejected",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which room does the Bilgepump team meet in?",
+      "answer": "Utrecht room A1.38",
+      "kind": "detail",
+      "rank": null,
+      "top_cosine": 0.5103
+    },
+    {
+      "question": "What tier is THISTLEBOURNE?",
+      "answer": "tier 2",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": 0.2531
+    },
+    {
+      "question": "Who was the incident commander for INC-2025-1018?",
+      "answer": "Amina Reinders",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3883
+    },
+    {
+      "question": "How long did it take to restore service in INC-2024-1116?",
+      "answer": "687 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.5494
+    },
+    {
+      "question": "What is the contract identifier for Scheldt Terminal Combine?",
+      "answer": "CTR-2014",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who is the customer success manager for Setubal Docks Authority (Division 2)?",
+      "answer": "Joris Nieuwstadt",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5861
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1104?",
+      "answer": "Sanne Ganzeveld",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4505
+    },
+    {
+      "question": "Who owns policy OP-195 at Ostraveen?",
+      "answer": "Govert Tenhaeff",
+      "kind": "policy",
+      "rank": null,
+      "top_cosine": 0.3094
+    },
+    {
+      "question": "Which system was affected by INC-2026-1074?",
+      "answer": "MOSSVANE",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3399
+    },
+    {
+      "question": "How long did it take to restore service in INC-2026-1134?",
+      "answer": "266 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system does ADR-114 concern?",
+      "answer": "QUARRENDON",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.3619
+    },
+    {
+      "question": "How many devices does Verwoude Waterwegbeheer have deployed?",
+      "answer": "1413",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4813
+    },
+    {
+      "question": "Which system was affected by INC-2025-1144?",
+      "answer": "NETTLEFOLD",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3597
+    },
+    {
+      "question": "What was decided in ADR-113?",
+      "answer": "issue 24-hour device certificates from TARNHELM instead of static keys",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Setubal Docks Authority have deployed?",
+      "answer": "832",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4975
+    },
+    {
+      "question": "What was the root cause of INC-2024-1041?",
+      "answer": "a deadlock between the billing rollup and the retention sweep",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system does ADR-112 concern?",
+      "answer": "VERMILLOW",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who was the incident commander for INC-2025-1078?",
+      "answer": "Wibe Vermeulen-Roze",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3638
+    },
+    {
+      "question": "What is the approved budget for project WATERSMEET-3?",
+      "answer": "EUR 697000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.3015
+    },
+    {
+      "question": "Which system was affected by INC-2024-1120?",
+      "answer": "CALDERWEIR",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What was the root cause of INC-2026-1091?",
+      "answer": "a feature flag defaulted to on for a tenant it was never tested against",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": 0.3909
+    },
+    {
+      "question": "What was the root cause of INC-2024-1038?",
+      "answer": "a retry storm from field gateways after a brief network partition",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What was the root cause of INC-2024-1037?",
+      "answer": "a retry storm from field gateways after a brief network partition",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What was the root cause of INC-2026-1133?",
+      "answer": "a null reading from a miscalibrated sensor that no validator rejected",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3644
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1089?",
+      "answer": "Wieke Steenbergen",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4366
+    },
+    {
+      "question": "What was decided in ADR-151?",
+      "answer": "enforce quotas in KESTRELMARK rather than in each service",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What was decided in ADR-128?",
+      "answer": "issue 24-hour device certificates from TARNHELM instead of static keys",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What severity was INC-2025-1004?",
+      "answer": "severity 2",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4097
+    },
+    {
+      "question": "What is the approved budget for project GLASSWING?",
+      "answer": "EUR 1713000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.5788
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1016?",
+      "answer": "Sigrid Havelaar",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4009
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1117?",
+      "answer": "Wieke Sikkema",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3914
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1059?",
+      "answer": "Sigrid Elzinga",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3868
+    },
+    {
+      "question": "What is the contract identifier for Vlietlanden Sluisbeheer (Division 1)?",
+      "answer": "CTR-2182",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5032
+    },
+    {
+      "question": "What does the Ostraveen system TARNHELM do?",
+      "answer": "secrets management and credential rotation",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": 0.3088
+    },
+    {
+      "question": "Which system does ADR-142 concern?",
+      "answer": "QUILLBACK",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.3297
+    },
+    {
+      "question": "Which system was affected by INC-2025-1131?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.389
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1045?",
+      "answer": "Arend Ubbink",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3824
+    },
+    {
+      "question": "How many devices does Vlietlanden Sluisbeheer (Division 2) have deployed?",
+      "answer": "1243",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4662
+    },
+    {
+      "question": "Which system was affected by INC-2025-1084?",
+      "answer": "QUARRENDON",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3911
+    },
+    {
+      "question": "What is the approved budget for project BRIGHTLINE-3?",
+      "answer": "EUR 605000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.2841
+    },
+    {
+      "question": "How many devices does Klaipeda Freight Gate have deployed?",
+      "answer": "354",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4995
+    },
+    {
+      "question": "Which system was affected by INC-2024-1082?",
+      "answer": "QUARRENDON",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4124
+    },
+    {
+      "question": "What is the contract identifier for Marsdiep Havenbedrijf (Division 2)?",
+      "answer": "CTR-2273",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.2883
+    },
+    {
+      "question": "According to OP-210, what is the review interval?",
+      "answer": "every 58 days",
+      "kind": "policy",
+      "rank": null,
+      "top_cosine": 0.5191
+    },
+    {
+      "question": "What was decided in ADR-145?",
+      "answer": "push updates to the portal over a persistent channel",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.2405
+    },
+    {
+      "question": "What is the approved budget for project PALEHORN-2?",
+      "answer": "EUR 140000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.4682
+    },
+    {
+      "question": "What is the contract identifier for Narva Baltic Logistics?",
+      "answer": "CTR-2028",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4403
+    },
+    {
+      "question": "How long did it take to restore service in INC-2025-1029?",
+      "answer": "344 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What was the root cause of INC-2025-1092?",
+      "answer": "a connection pool sized for the old traffic profile",
+      "kind": "incident",
+      "rank": 3,
+      "top_cosine": 0.3878
+    },
+    {
+      "question": "What was the root cause of INC-2025-1112?",
+      "answer": "a misapplied rate limit that throttled the customer's own polling",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3598
+    },
+    {
+      "question": "What was the root cause of INC-2025-1048?",
+      "answer": "a memory leak in the radio mesh coordinator under high packet loss",
+      "kind": "incident",
+      "rank": 4,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Fjordworks Bergen (Division 2)?",
+      "answer": "CTR-2259",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.2958
+    },
+    {
+      "question": "Who was the incident commander for INC-2025-1020?",
+      "answer": "Fenna Kuipershoek",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3837
+    },
+    {
+      "question": "What was the root cause of INC-2026-1022?",
+      "answer": "a backup restore test that was never actually exercising the restore",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Verwoude Waterwegbeheer (Division 2)?",
+      "answer": "CTR-2231",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system does ADR-167 concern?",
+      "answer": "ASHDOWNE",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1041?",
+      "answer": "Joris Nieuwstadt",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.414
+    },
+    {
+      "question": "Which system was affected by INC-2025-1118?",
+      "answer": "SABLEMERE",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Aalborg Kanalservice?",
+      "answer": "CTR-2077",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5545
+    },
+    {
+      "question": "What was the root cause of INC-2024-1104?",
+      "answer": "a deadlock between the billing rollup and the retention sweep",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1147?",
+      "answer": "Ilja Deinum",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3952
+    },
+    {
+      "question": "Which system was affected by INC-2025-1035?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3545
+    },
+    {
+      "question": "Which system was affected by INC-2025-1115?",
+      "answer": "PELTWORTH",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system does ADR-135 concern?",
+      "answer": "VERMILLOW",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.376
+    },
+    {
+      "question": "What was the root cause of INC-2024-1054?",
+      "answer": "an upstream vendor API changed a field type without notice",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Weserhafen Betrieb have deployed?",
+      "answer": "2215",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.5108
+    },
+    {
+      "question": "What is the contract identifier for Setubal Docks Authority (Division 1)?",
+      "answer": "CTR-2203",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.248
+    },
+    {
+      "question": "What is the approved budget for project GREYSTRAND?",
+      "answer": "EUR 391000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.5108
+    },
+    {
+      "question": "What was the root cause of INC-2024-1043?",
+      "answer": "a backup restore test that was never actually exercising the restore",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How long did it take to restore service in INC-2024-1089?",
+      "answer": "477 minutes",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What severity was INC-2025-1035?",
+      "answer": "severity 4",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.403
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1039?",
+      "answer": "Wibe Vermeulen-Roze",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3717
+    },
+    {
+      "question": "Who was the incident commander for INC-2024-1036?",
+      "answer": "Bram Portegies",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4067
+    },
+    {
+      "question": "What was the root cause of INC-2025-1090?",
+      "answer": "a feature flag defaulted to on for a tenant it was never tested against",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1061?",
+      "answer": "Noor Sikkema",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3752
+    },
+    {
+      "question": "Who was the incident commander for INC-2026-1015?",
+      "answer": "Lieke Meerdink",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4128
+    },
+    {
+      "question": "Which system does ADR-159 concern?",
+      "answer": "KESTRELMARK",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.3436
+    },
+    {
+      "question": "Which system was affected by INC-2026-1071?",
+      "answer": "DRAYCOTT",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.3468
+    },
+    {
+      "question": "Which system was affected by INC-2024-1128?",
+      "answer": "PELTWORTH",
+      "kind": "incident",
+      "rank": null,
+      "top_cosine": 0.4332
+    }
+  ]
+}

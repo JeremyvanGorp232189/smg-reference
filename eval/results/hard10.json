@@ -1,0 +1,132 @@
+{
+  "api": "https://liquid-allocated-weekly-bears.trycloudflare.com",
+  "top_k": 10,
+  "document_found": 7,
+  "answer_present_one_query": 7,
+  "answer_present_after_followup": 10,
+  "median_latency_ms": 2834,
+  "questions": [
+    {
+      "n": 1,
+      "question": "Who is the team lead responsible for HARBINGER?",
+      "answer": "Nynke Vosskuijl",
+      "rank": 1,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 2834,
+      "lookalikes": 24
+    },
+    {
+      "n": 2,
+      "question": "Who was the incident commander for INC-2024-1000?",
+      "answer": "Bram Rozenburg",
+      "rank": 1,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 4986,
+      "lookalikes": 44000
+    },
+    {
+      "n": 3,
+      "question": "What was the root cause of INC-2024-1000?",
+      "answer": "a deadlock between the billing rollup and the retention sweep",
+      "rank": 1,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 12029,
+      "lookalikes": 44000
+    },
+    {
+      "n": 4,
+      "question": "Which system was affected by INC-2024-1000?",
+      "answer": "ASHDOWNE",
+      "rank": 6,
+      "answer_present_first_query": false,
+      "answer_present_after_followup": true,
+      "followup": {
+        "query": "INC-2024-1000",
+        "answer_present": true,
+        "took_ms": 606
+      },
+      "took_ms": 2070,
+      "lookalikes": 44000
+    },
+    {
+      "n": 5,
+      "question": "What was decided in ADR-100?",
+      "answer": "accept readings first and validate asynchronously",
+      "rank": 2,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 7785,
+      "lookalikes": 18000
+    },
+    {
+      "n": 6,
+      "question": "What is the contract identifier for Kaldenhoek Port Authority?",
+      "answer": "CTR-2000",
+      "rank": null,
+      "answer_present_first_query": false,
+      "answer_present_after_followup": true,
+      "followup": {
+        "query": "Kaldenhoek Port Authority",
+        "answer_present": true,
+        "took_ms": 2625
+      },
+      "took_ms": 3288,
+      "lookalikes": 3200
+    },
+    {
+      "n": 7,
+      "question": "Who owns policy OP-101 at Ostraveen?",
+      "answer": "Sanne Ganzeveld",
+      "rank": 1,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 1172,
+      "lookalikes": 15
+    },
+    {
+      "n": 8,
+      "question": "What is the approved budget for project SALTMARSH?",
+      "answer": "EUR 863000",
+      "rank": 1,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 693,
+      "lookalikes": 3000
+    },
+    {
+      "n": 9,
+      "question": "What does the Ostraveen system HARBINGER do?",
+      "answer": "release orchestration and staged rollout",
+      "rank": null,
+      "answer_present_first_query": false,
+      "answer_present_after_followup": true,
+      "followup": {
+        "query": "HARBINGER",
+        "answer_present": true,
+        "took_ms": 190
+      },
+      "took_ms": 2361,
+      "lookalikes": 24
+    },
+    {
+      "n": 10,
+      "question": "What metric is the Tidewright team measured on?",
+      "answer": "gateway provisioning success rate",
+      "rank": null,
+      "answer_present_first_query": true,
+      "answer_present_after_followup": true,
+      "followup": null,
+      "took_ms": 856,
+      "lookalikes": 22
+    }
+  ]
+}

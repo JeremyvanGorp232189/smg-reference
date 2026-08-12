@@ -1,0 +1,38 @@
+{
+  "vector_only": {
+    "recall@5": 0.9337,
+    "recall@10": 0.9521,
+    "mrr@10": 0.824,
+    "ndcg@10": 0.8553,
+    "recall@10_ci95": [
+      0.92,
+      0.9783
+    ],
+    "ndcg@10_ci95": [
+      0.8152,
+      0.8911
+    ],
+    "mean_latency_ms": 66.7,
+    "p95_latency_ms": 83,
+    "mean_tokens_returned": 1215,
+    "n_queries": 200
+  },
+  "fused": {
+    "recall@5": 0.9342,
+    "recall@10": 0.9621,
+    "mrr@10": 0.829,
+    "ndcg@10": 0.8602,
+    "recall@10_ci95": [
+      0.9342,
+      0.9854
+    ],
+    "ndcg@10_ci95": [
+      0.8214,
+      0.8964
+    ],
+    "mean_latency_ms": 76.1,
+    "p95_latency_ms": 148,
+    "mean_tokens_returned": 1223,
+    "n_queries": 200
+  }
+}

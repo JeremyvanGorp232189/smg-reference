@@ -1,0 +1,382 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMG · Dashboard</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="brand"><span class="brand-mark">S</span> Stage Memory Graph</span>
+        <nav>
+          <a href="/admin/dashboard/">Dashboard</a>
+          <a href="/docs">API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div id="tokenBanner" class="banner">
+        <span>Paste your API token to load data. It stays in this browser only.</span>
+      </div>
+
+      <!-- token -->
+      <section class="card">
+        <h2>API token</h2>
+        <p class="sub">Sent as a bearer header on every request. Nothing renders without it.</p>
+        <div class="field">
+          <input type="password" id="token" placeholder="Bearer token" autocomplete="off" />
+          <button id="saveToken">Save</button>
+        </div>
+      </section>
+
+      <!-- overview -->
+      <section class="card">
+        <h2>Knowledge graph <span class="muted">at a glance</span></h2>
+        <div class="stats" id="overview">
+          <div class="empty">connect a token to load the graph…</div>
+        </div>
+      </section>
+
+      <div class="grid grid-2">
+        <!-- search -->
+        <section class="card">
+          <h2>Search <span class="muted">five-lane fusion</span></h2>
+          <p class="sub">Vector, lexical, fuzzy, graph and literal lanes, RRF-fused.</p>
+          <div class="field">
+            <input type="text" id="q" placeholder="e.g. what does botulinum toxin treat" />
+            <button id="go">Search</button>
+          </div>
+          <div class="table-wrap">
+            <table id="hits">
+              <thead>
+                <tr><th>relevance</th><th>lanes</th><th>snippet</th><th>source</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="hitsEmpty" class="empty">run a query to see fused results</div>
+        </section>
+
+        <!-- knowledge graph -->
+        <section class="card">
+          <h2>Walk the graph <span class="muted">typed relations · paths</span></h2>
+          <p class="sub">Explore an entity's relations, or find how two connect.</p>
+          <div class="field" style="margin-bottom:10px">
+            <input type="text" id="ent" placeholder="Explore, e.g. Botulinum toxin" />
+            <button id="explore">Explore</button>
+          </div>
+          <div class="field">
+            <input type="text" id="entA" placeholder="Entity A" />
+            <input type="text" id="entB" placeholder="Entity B" />
+            <button id="connect" class="ghost">Connect</button>
+          </div>
+          <div class="graph-out" id="graphOut"></div>
+        </section>
+      </div>
+
+      <!-- upload -->
+      <section class="card">
+        <h2>Add to memory <span class="muted">.md / .txt documents</span></h2>
+        <p class="sub">Drop files to ingest them into the corpus.</p>
+        <div class="field" style="margin-bottom:12px">
+          <input type="text" id="topic" placeholder="topic (default: default)" />
+        </div>
+        <label class="check" style="margin-bottom:12px">
+          <input type="checkbox" id="extract" />
+          extract entities and facts (makes a paid Claude call per chunk; off by default)
+        </label>
+        <div class="drop" id="drop">
+          Drop .md / .txt files here, or click to browse
+          <input type="file" id="file" multiple accept=".md,.txt,.markdown,.rst" hidden />
+        </div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table id="uploadLog"><tbody></tbody></table>
+        </div>
+      </section>
+
+      <!-- provenance -->
+      <section class="card">
+        <h2>Provenance <span class="muted">why a chunk was returned</span></h2>
+        <div class="field">
+          <input type="text" id="chunkId" placeholder="chunk_id, e.g. 212" />
+          <button id="prov" class="ghost">Inspect</button>
+        </div>
+        <pre id="provOut" hidden></pre>
+      </section>
+
+      <!-- audit -->
+      <section class="card">
+        <h2>Audit log <span class="muted">GDPR Art. 5(2): who, what, when</span></h2>
+        <div class="table-wrap">
+          <table id="audit">
+            <thead>
+              <tr><th>when</th><th>caller</th><th>method</th><th>path</th><th>status</th><th>ms</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import { api, getToken, setToken } from "../lib/api";
+
+      // shared-link convenience: #token=…&q=…
+      const hash = new URLSearchParams(location.hash.slice(1));
+      if (hash.get("token")) {
+        setToken(hash.get("token")!);
+        history.replaceState(null, "", location.pathname);
+      }
+      const initialQuery = hash.get("q") || "";
+      const initialEntity = hash.get("e") || "";
+
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const cell = (tr: HTMLTableRowElement, text: string, cls = "") => {
+        const td = document.createElement("td");
+        td.textContent = text ?? "";
+        if (cls) td.className = cls;
+        tr.appendChild(td);
+        return td;
+      };
+      const fmt = (n: number) => n.toLocaleString();
+
+      // token
+      const tokenInput = $<HTMLInputElement>("token");
+      tokenInput.value = getToken();
+      $("saveToken").onclick = () => { setToken(tokenInput.value); location.reload(); };
+
+      function requireToken(): boolean {
+        if (api.hasToken()) return true;
+        $("tokenBanner").classList.add("show");
+        return false;
+      }
+
+      // overview: graph stats + index status
+      async function loadOverview() {
+        const box = $("overview");
+        if (!api.hasToken()) return;
+        try {
+          const [g, idx] = await Promise.all([
+            api.graphStats(),
+            api.indexStatus().catch(() => null),
+          ]);
+          const items: [string, string][] = [
+            [fmt(g.entities), "entities"],
+            [fmt(g.typed_relations), "typed relations"],
+            [fmt(g.edges), "co-occurrence edges"],
+            [fmt(g.chunks_with_entities), "chunks in graph"],
+            [fmt(g.facts), "facts"],
+          ];
+          if (idx) {
+            const vecIndex = !idx.populated ? "empty"
+              : idx.fits_in_shared_buffers ? "in RAM"
+              : idx.index_pretty;
+            items.push([vecIndex, "vector index"]);
+          }
+          box.replaceChildren(...items.map(([n, l]) => {
+            const d = document.createElement("div");
+            d.className = "stat";
+            const nn = document.createElement("span"); nn.className = "n"; nn.textContent = n;
+            const ll = document.createElement("span"); ll.className = "l"; ll.textContent = l;
+            d.append(nn, ll);
+            return d;
+          }));
+        } catch {
+          box.replaceChildren(Object.assign(document.createElement("div"),
+            { className: "empty", textContent: "could not load graph (check the token)" }));
+        }
+      }
+
+      // search
+      async function runSearch() {
+        if (!requireToken()) return;
+        const query = $<HTMLInputElement>("q").value.trim();
+        if (!query) return;
+        const tbody = $("hits").querySelector("tbody")!;
+        const empty = $("hitsEmpty");
+        try {
+          const { hits } = await api.search(query, 10);
+          empty.style.display = hits.length ? "none" : "block";
+          empty.textContent = hits.length ? "" : "no results for that query";
+          tbody.replaceChildren(...hits.map((h: any) => {
+            const tr = document.createElement("tr");
+            const rel = document.createElement("td");
+            const cos = h.vector_cosine == null ? 0 : h.vector_cosine;
+            const meter = document.createElement("span"); meter.className = "meter";
+            const bar = document.createElement("span"); bar.className = "bar";
+            const fill = document.createElement("i"); fill.style.width = Math.round(cos * 100) + "%";
+            bar.appendChild(fill);
+            const val = document.createElement("span");
+            val.textContent = h.vector_cosine == null ? "–" : cos.toFixed(2);
+            meter.append(bar, val); rel.appendChild(meter); tr.appendChild(rel);
+            const lanes = document.createElement("td");
+            for (const [lane, rank] of Object.entries(h.lanes)) {
+              const c = document.createElement("span"); c.className = "chip";
+              c.textContent = `${lane} #${rank}`; lanes.appendChild(c);
+            }
+            tr.appendChild(lanes);
+            cell(tr, (h.content || "").slice(0, 200), "snippet");
+            cell(tr, `${h.filename} · chunk ${h.chunk_id}`);
+            return tr;
+          }));
+        } catch (e) {
+          empty.style.display = "block";
+          empty.textContent = "search failed (check the token)";
+        }
+      }
+
+      // graph
+      function relRow(subject: string, predicate: string, object: string) {
+        const row = document.createElement("div"); row.className = "rel";
+        const s = document.createElement("span"); s.className = "node"; s.textContent = subject;
+        const p = document.createElement("span"); p.className = "arrow"; p.textContent = `—${predicate}→`;
+        const o = document.createElement("span"); o.className = "node"; o.textContent = object;
+        row.append(s, p, o); return row;
+      }
+      function graphMsg(text: string) {
+        const out = $("graphOut"); out.replaceChildren(
+          Object.assign(document.createElement("div"), { className: "empty", textContent: text }));
+      }
+      async function explore() {
+        if (!requireToken()) return;
+        const name = $<HTMLInputElement>("ent").value.trim();
+        if (!name) return;
+        try {
+          const d = await api.exploreEntity(name);
+          if (d.error) return graphMsg(d.error);
+          const out = $("graphOut"); out.replaceChildren();
+          const head = document.createElement("div");
+          const chip = document.createElement("span"); chip.className = "chip kind";
+          chip.textContent = d.entity.kind;
+          const title = document.createElement("strong"); title.textContent = d.entity.name + " ";
+          head.append(title, chip); out.appendChild(head);
+          if (d.relations?.length) {
+            const h = document.createElement("div"); h.className = "muted"; h.textContent = "Typed relations";
+            out.appendChild(h);
+            for (const r of d.relations) out.appendChild(relRow(r.subject, r.predicate, r.object));
+          }
+          if (d.neighbours?.length) {
+            const h = document.createElement("div"); h.className = "muted"; h.style.marginTop = "8px";
+            h.textContent = "Strongest neighbours"; out.appendChild(h);
+            const wrap = document.createElement("div");
+            for (const n of d.neighbours) {
+              const c = document.createElement("span"); c.className = "chip kind";
+              c.textContent = `${n.name} · ${n.weight}`; wrap.appendChild(c);
+            }
+            out.appendChild(wrap);
+          }
+          if (!d.relations?.length && !d.neighbours?.length) graphMsg("no connections for that entity yet");
+        } catch { graphMsg("lookup failed (check the token)"); }
+      }
+      async function connect() {
+        if (!requireToken()) return;
+        const a = $<HTMLInputElement>("entA").value.trim();
+        const b = $<HTMLInputElement>("entB").value.trim();
+        if (!a || !b) return;
+        try {
+          const d = await api.connect(a, b);
+          if (d.error) return graphMsg(d.error);
+          if (!d.connected) return graphMsg(`${d.from} and ${d.to}: ${d.note || "no path found"}`);
+          const out = $("graphOut"); out.replaceChildren();
+          const h = document.createElement("div"); h.className = "muted";
+          h.textContent = `Path · ${d.hops} hop${d.hops === 1 ? "" : "s"}`; out.appendChild(h);
+          for (const s of d.path) out.appendChild(relRow(s.from, s.predicate, s.to));
+        } catch { graphMsg("path lookup failed (check the token)"); }
+      }
+
+      // provenance
+      async function provenance() {
+        if (!requireToken()) return;
+        const id = $<HTMLInputElement>("chunkId").value.trim();
+        if (!id) return;
+        const out = $<HTMLPreElement>("provOut");
+        try {
+          out.hidden = false;
+          out.textContent = JSON.stringify(await api.provenance(id), null, 2);
+        } catch { out.hidden = false; out.textContent = "lookup failed (check the token)"; }
+      }
+
+      // audit
+      async function loadAudit() {
+        if (!api.hasToken()) return;
+        try {
+          const { entries } = await api.audit(25);
+          const tbody = $("audit").querySelector("tbody")!;
+          tbody.replaceChildren(...entries.map((e: any) => {
+            const tr = document.createElement("tr");
+            cell(tr, new Date(e.created_at).toLocaleTimeString());
+            cell(tr, e.caller); cell(tr, e.method); cell(tr, e.path);
+            cell(tr, String(e.status_code)); cell(tr, String(e.duration_ms));
+            return tr;
+          }));
+        } catch { /* token not set yet */ }
+      }
+
+      // upload
+      const drop = $("drop");
+      const fileInput = $<HTMLInputElement>("file");
+      drop.onclick = () => fileInput.click();
+      drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("hover"); });
+      drop.addEventListener("dragleave", () => drop.classList.remove("hover"));
+      drop.addEventListener("drop", (e) => {
+        e.preventDefault(); drop.classList.remove("hover");
+        if (e.dataTransfer?.files) handleFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener("change", () => { if (fileInput.files) handleFiles(fileInput.files); });
+
+      function uploadLog(name: string, text: string, ok: boolean) {
+        const tbody = $("uploadLog").querySelector("tbody")!;
+        const tr = document.createElement("tr");
+        cell(tr, name);
+        const status = cell(tr, text);
+        status.style.color = ok ? "var(--good)" : "var(--bad)";
+        tbody.prepend(tr);
+      }
+      async function handleFiles(files: FileList) {
+        if (!requireToken()) return;
+        const topic = $<HTMLInputElement>("topic").value.trim() || "default";
+        const extract = $<HTMLInputElement>("extract").checked;
+        for (const f of Array.from(files)) {
+          try {
+            const content = await f.text();
+            const d = await api.ingest(f.name, content, topic, extract);
+            if (d.unchanged) {
+              uploadLog(f.name, `unchanged: ${d.chunks} chunks already in the corpus`, true);
+            } else {
+              const extra = d.extraction_skipped
+                ? " (extraction requested but disabled on the server)"
+                : extract ? `, ${d.facts} facts, ${d.entities} entities` : "";
+              uploadLog(f.name, `ingested: ${d.chunks} chunks${extra}`, true);
+            }
+            loadOverview();
+          } catch {
+            uploadLog(f.name, "failed (check the token)", false);
+          }
+        }
+      }
+
+      // wire up
+      $("go").onclick = runSearch;
+      $<HTMLInputElement>("q").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+      $("explore").onclick = explore;
+      $<HTMLInputElement>("ent").addEventListener("keydown", (e) => { if (e.key === "Enter") explore(); });
+      $("connect").onclick = connect;
+      $("prov").onclick = provenance;
+
+      if (!api.hasToken()) $("tokenBanner").classList.add("show");
+      loadOverview();
+      loadAudit();
+      if (initialQuery) { $<HTMLInputElement>("q").value = initialQuery; runSearch(); }
+      if (initialEntity) { $<HTMLInputElement>("ent").value = initialEntity; explore(); }
+    </script>
+  </body>
+</html>

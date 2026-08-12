@@ -1,0 +1,61 @@
+[project]
+name = "smg-memory-service"
+version = "0.1.0"
+description = "Stage Memory Graph reference implementation: five-lane hybrid retrieval over Postgres"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "asyncpg>=0.29",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "anthropic>=0.40",
+    "voyageai>=0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+# host-side reproducibility harness: eval/*.py and scripts/*.py
+# (asyncpg/httpx/voyageai come from the core dependencies above)
+eval = [
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]  # assert in tests
+
+[tool.ruff.lint.per-file-ignores]
+# S105/S106 false positives: test fixtures pass literal placeholder tokens
+# and assert against the "REDACTED" marker (no real secret is hardcoded)
+"tests/test_auth.py" = ["S106"]
+"tests/test_audit_redaction.py" = ["S105"]
+# embedded HTML/CSS/JS templates: long lines are inherent; S105 false-positives
+# on the word "token" in UI copy (no secret is hardcoded - tokens come from
+# localStorage at runtime)
+"app/ui.py" = ["E501", "S105"]
+# corpus document templates: the long lines are prose inside f-strings, and
+# wrapping them would change the generated text rather than just the source
+"**/synthcorp/docs.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+disable_error_code = ["import-untyped"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

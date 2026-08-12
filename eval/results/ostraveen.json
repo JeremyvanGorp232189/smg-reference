@@ -1,0 +1,548 @@
+{
+  "questions": 300,
+  "corpus": "data/ostraveen",
+  "recall@1": 0.47,
+  "recall@5": 0.7633333333333333,
+  "recall@10": 0.7733333333333333,
+  "recall@10_ci95": [
+    0.7233333333333334,
+    0.82
+  ],
+  "mrr": 0.6132037037037037,
+  "answer_coverage": 0.7733333333333333,
+  "answer_coverage_ci95": [
+    0.7266666666666667,
+    0.82
+  ],
+  "median_latency_ms": 4031.0,
+  "by_kind": {
+    "customer": {
+      "n": 49,
+      "recall": 0.14285714285714285,
+      "coverage": 0.3673469387755102
+    },
+    "incident": {
+      "n": 133,
+      "recall": 1.0,
+      "coverage": 0.8120300751879699
+    },
+    "detail": {
+      "n": 3,
+      "recall": 0.6666666666666666,
+      "coverage": 0.6666666666666666
+    },
+    "project": {
+      "n": 35,
+      "recall": 0.8285714285714286,
+      "coverage": 0.8571428571428571
+    },
+    "decision": {
+      "n": 44,
+      "recall": 0.9772727272727273,
+      "coverage": 0.9772727272727273
+    },
+    "policy": {
+      "n": 6,
+      "recall": 1.0,
+      "coverage": 1.0
+    },
+    "metric": {
+      "n": 8,
+      "recall": 0.0,
+      "coverage": 1.0
+    },
+    "system": {
+      "n": 15,
+      "recall": 0.7333333333333333,
+      "coverage": 0.7333333333333333
+    },
+    "org": {
+      "n": 6,
+      "recall": 0.0,
+      "coverage": 0.8333333333333334
+    },
+    "multihop": {
+      "n": 1,
+      "recall": 1.0,
+      "coverage": 1.0
+    }
+  },
+  "misses": [
+    {
+      "question": "What is the severity one response time agreed with Douro Freight Collective?",
+      "answer": "60 minutes",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Vlietlanden Sluisbeheer have deployed?",
+      "answer": "732",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1136?",
+      "answer": "CALDERWEIR",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the approved budget for project COLDFURROW?",
+      "answer": "EUR 734000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who is the customer success manager for Fjordworks Bergen?",
+      "answer": "Marit Zandbergen",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Narva Baltic Logistics (Division 3) have deployed?",
+      "answer": "59",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1121?",
+      "answer": "THISTLEBOURNE",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the approved budget for project IRONBOUND?",
+      "answer": "EUR 1632000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Scheldt Terminal Combine?",
+      "answer": "CTR-2014",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2026-1074?",
+      "answer": "MOSSVANE",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Verwoude Waterwegbeheer have deployed?",
+      "answer": "1413",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4271
+    },
+    {
+      "question": "Which system was affected by INC-2026-1001?",
+      "answer": "HOLLOWAY",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the severity one response time agreed with Ostend Cargo Handling (Division 2)?",
+      "answer": "120 minutes",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Setubal Docks Authority have deployed?",
+      "answer": "832",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1120?",
+      "answer": "CALDERWEIR",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Who is the executive sponsor of project SPARROWGATE?",
+      "answer": "Idris Wierzbicki",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2026-1061?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Who is the customer success manager for Narva Baltic Logistics (Division 3)?",
+      "answer": "Merel Portegies",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What was decided in ADR-105?",
+      "answer": "move batch work onto the platform scheduler and delete the custom one",
+      "kind": "decision",
+      "rank": null,
+      "top_cosine": 0.2896
+    },
+    {
+      "question": "What is the approved budget for project GLASSWING?",
+      "answer": "EUR 1713000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": 0.5808
+    },
+    {
+      "question": "What is the contract identifier for Vlietlanden Sluisbeheer (Division 1)?",
+      "answer": "CTR-2182",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What does the Ostraveen system TARNHELM do?",
+      "answer": "secrets management and credential rotation",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1131?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the severity one response time agreed with Rhine Corridor Consortium (Division 3)?",
+      "answer": "30 minutes",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Vlietlanden Sluisbeheer (Division 2) have deployed?",
+      "answer": "1243",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1084?",
+      "answer": "QUARRENDON",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Klaipeda Freight Gate have deployed?",
+      "answer": "354",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1082?",
+      "answer": "QUARRENDON",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Marsdiep Havenbedrijf (Division 2)?",
+      "answer": "CTR-2273",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the severity one response time agreed with Vlietlanden Sluisbeheer (Division 3)?",
+      "answer": "30 minutes",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Narva Baltic Logistics?",
+      "answer": "CTR-2028",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1062?",
+      "answer": "QUILLBACK",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Fjordworks Bergen (Division 2)?",
+      "answer": "CTR-2259",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": 0.4942
+    },
+    {
+      "question": "What is the contract identifier for Verwoude Waterwegbeheer (Division 2)?",
+      "answer": "CTR-2231",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1118?",
+      "answer": "SABLEMERE",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Aalborg Kanalservice?",
+      "answer": "CTR-2077",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1035?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Kaldenhoek Port Authority (Division 3) have deployed?",
+      "answer": "1883",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1115?",
+      "answer": "PELTWORTH",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Weserhafen Betrieb have deployed?",
+      "answer": "2215",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Setubal Docks Authority (Division 1)?",
+      "answer": "CTR-2203",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Grimsvik Terminal Group (Division 3) have deployed?",
+      "answer": "896",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What does the Ostraveen system MOSSVANE do?",
+      "answer": "telemetry lake for raw sensor readings",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1014?",
+      "answer": "THISTLEBOURNE",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2026-1071?",
+      "answer": "DRAYCOTT",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1128?",
+      "answer": "PELTWORTH",
+      "kind": "incident",
+      "rank": 1,
+      "top_cosine": 0.446
+    },
+    {
+      "question": "Which system was affected by INC-2025-1020?",
+      "answer": "THISTLEBOURNE",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1098?",
+      "answer": "KESTRELMARK",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Fjordworks Bergen (Division 2) have deployed?",
+      "answer": "1271",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1050?",
+      "answer": "PELTWORTH",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What does the Ostraveen system FENWORTH do?",
+      "answer": "procurement and supplier onboarding",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Setubal Docks Authority?",
+      "answer": "CTR-2091",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "How long did it take to restore service in INC-2025-1017?",
+      "answer": "446 minutes",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Narva Baltic Logistics (Division 3)?",
+      "answer": "CTR-2364",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1089?",
+      "answer": "FENWORTH",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1096?",
+      "answer": "BRAMBLECUT",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "What language is THISTLEBOURNE mainly written in?",
+      "answer": "Elixir",
+      "kind": "detail",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the severity one response time agreed with Verwoude Waterwegbeheer (Division 1)?",
+      "answer": "240 minutes",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Who is the customer success manager for Rhine Corridor Consortium (Division 2)?",
+      "answer": "Wieke Steenbergen",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1032?",
+      "answer": "HOLLOWAY",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which division does the Loadstar team belong to?",
+      "answer": "Kelder",
+      "kind": "org",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Kaldenhoek Port Authority (Division 3)?",
+      "answer": "CTR-2336",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2024-1027?",
+      "answer": "FENWORTH",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "Which system was affected by INC-2025-1079?",
+      "answer": "TARNHELM",
+      "kind": "incident",
+      "rank": 2,
+      "top_cosine": null
+    },
+    {
+      "question": "How many devices does Rhine Corridor Consortium (Division 2) have deployed?",
+      "answer": "2249",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the approved budget for project SPARROWGATE?",
+      "answer": "EUR 792000",
+      "kind": "project",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What is the contract identifier for Rhine Corridor Consortium (Division 1)?",
+      "answer": "CTR-2154",
+      "kind": "customer",
+      "rank": null,
+      "top_cosine": null
+    },
+    {
+      "question": "What does the Ostraveen system SABLEMERE do?",
+      "answer": "model registry and training pipeline",
+      "kind": "system",
+      "rank": null,
+      "top_cosine": null
+    }
+  ]
+}
